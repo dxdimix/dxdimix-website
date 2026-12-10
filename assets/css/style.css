@@ -40,7 +40,7 @@
   --c-line: #e3e5f0;
   --c-line-strong: #cfd3e6;
   --c-bg: #ffffff;
-  --c-bg-tint: #f5f5fb;        /* 薄いラベンダーグレー。青と白だけに寄せない中間色 */
+  --c-bg-tint: #eef0fa;        /* 薄いラベンダーグレー。白との違いが目でわかる濃さ（2026-12 に #f5f5fb から変更） */
   --c-bg-warm: #faf8f5;        /* 温かみのある紙色 */
   --c-dark: #0d1130;           /* 暗いセクション（白文字 18.4:1） */
   --c-dark-2: #161b45;
@@ -195,6 +195,15 @@ section.dark, .company-mark { overflow: hidden; isolation: isolate; }
 body { overflow-x: clip; }
 section.soft, section.tint { background: var(--c-bg-tint); }
 section.warm { background: var(--c-bg-warm); }
+/* ブランドのグラデーションの帯。白が続く中盤に1つだけ入れる（トップの「進め方」） */
+/* 白い文字を載せるため、左端の水色だけ一段濃くしている（白文字 5.1:1 以上。ロゴそのままの水色だと 3.5:1 で基準に届かない） */
+section.brand { background: linear-gradient(120deg, #226fc0 0%, #4c55c8 52%, #6a4cc9 100%); color: #fff; }
+section.brand h2, section.brand h3 { color: #fff; }
+section.brand .section-lead, section.brand p { color: rgba(255, 255, 255, .92); }
+section.brand .eyebrow { color: #fff; }
+section.brand .eyebrow::before { background: #fff; }
+section.brand .flow3::before { background: rgba(255, 255, 255, .5); opacity: 1; }
+section.brand .flow3 li::before { box-shadow: 0 6px 18px rgba(0, 0, 0, .15); }
 section.dark { background: var(--c-dark); color: var(--c-on-dark-sub); }
 section.dark h2, section.dark h3 { color: var(--c-on-dark); }
 .eyebrow {
@@ -573,7 +582,22 @@ section.dark .screen-card img { box-shadow: 0 20px 50px rgba(0, 0, 0, .35); }
 .media-split .section-head { margin-bottom: 28px; }
 
 /* ===== トップ：ブランドのファーストビュー（ロゴの D・X と軌道の弧を拡大したグラフィック） ===== */
-.brand-hero { padding: clamp(56px, 7vw, 112px) 0 clamp(64px, 7vw, 120px); }
+.brand-hero {
+  padding: clamp(56px, 7vw, 112px) 0 clamp(64px, 7vw, 120px);
+  /* ブランド色の淡いにじみ。白い部品が浮き上がるよう、背景にも色を持たせる */
+  background:
+    radial-gradient(50% 70% at 76% 42%, rgba(106, 76, 201, .26), transparent 66%),
+    radial-gradient(40% 55% at 98% 92%, rgba(42, 143, 216, .24), transparent 62%),
+    radial-gradient(35% 50% at 0% 0%, rgba(42, 143, 216, .10), transparent 60%),
+    linear-gradient(180deg, #f8f9ff, #edeffb);
+}
+/* 右側だけに細かい点の方眼（テクノロジーの印象） */
+.brand-hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background-image: radial-gradient(rgba(76, 85, 200, .16) 1.2px, transparent 1.2px); background-size: 22px 22px;
+  -webkit-mask: linear-gradient(90deg, transparent 35%, #000 75%); mask: linear-gradient(90deg, transparent 35%, #000 75%);
+}
+.brand-hero .container { position: relative; z-index: 1; }
 .brand-hero h1 { font-size: clamp(2.3rem, 1.2rem + 3.6vw, 3.6rem); line-height: 1.25; letter-spacing: .02em; }
 .brand-hero .lead { max-width: 30em; }
 /* 右側：業務の部品（台帳・予定・通知…）を中央の DX につないで組み立てる絵。後ろでロゴの軌道の円がゆっくり回る */
@@ -629,6 +653,9 @@ section.dark .screen-card img { box-shadow: 0 20px 50px rgba(0, 0, 0, .35); }
 }
 .biz::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: var(--brand-gradient); }
 .biz.ny::before { background: linear-gradient(90deg, var(--c-ny), var(--c-ny-ink)); }
+/* カードの上部にサービスの色を薄く敷き、2つを色で見分けられるようにする */
+.biz.ny { background: linear-gradient(180deg, #e6effb 0, #fff 220px); }
+.biz.mc { background: linear-gradient(180deg, #eeebfc 0, #fff 220px); }
 .biz-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
 .biz-head img { height: 46px; width: auto; }
 .biz-type { font-size: .85rem; font-weight: 700; color: var(--c-sub); padding: 2px 12px; border-radius: var(--r-pill); background: var(--c-bg-tint); }
