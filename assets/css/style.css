@@ -639,6 +639,11 @@ section.dark .screen-card img { box-shadow: 0 20px 50px rgba(0, 0, 0, .35); }
   background: linear-gradient(120deg, #226fc0 0%, #4c55c8 52%, #6a4cc9 100%); box-shadow: 0 16px 36px rgba(76, 85, 200, .32);
 }
 .build-band .ics { display: flex; flex-shrink: 0; }
+/* 下の段の部品3つから帯へ集まる点線（図と帯をつなぐ） */
+.build-links { position: relative; z-index: 1; display: block; width: 100%; height: 46px; margin-top: -2px; overflow: visible; }
+.build-links path { fill: none; stroke: url(#blg); stroke-width: 1.6; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; animation: dash 1.6s linear infinite; }
+.build-links + .build-band { margin-top: 0; }
+@keyframes dash { to { stroke-dashoffset: -16; } }
 .build-band .ics span { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--c-primary); margin-right: -8px; box-shadow: 0 0 0 2px #4c55c8; }
 .build-band .ics .icon { width: 16px; height: 16px; }
 .build-band .t { margin-left: 10px; }
@@ -653,6 +658,7 @@ section.dark .screen-card img { box-shadow: 0 20px 50px rgba(0, 0, 0, .35); }
   .bt { border-radius: 16px; font-size: .74rem; gap: 6px; padding: 4px; }
   .bt .icon { width: 24px; height: 24px; }
   .build-band { font-size: .84rem; padding: 8px 16px 8px 10px; gap: 10px; margin-top: 16px; }
+  .build-links { height: 32px; }
   .build-band .ics span { width: 26px; height: 26px; margin-right: -7px; }
   .build-band .ics .icon { width: 13px; height: 13px; }
   .build-band .t { margin-left: 8px; }
