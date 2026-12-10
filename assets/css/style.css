@@ -380,7 +380,7 @@ section.dark .demo-note, section.dark .small { color: #a9aed3; }
 .breadcrumb a { color: var(--c-muted); }
 
 /* サービスページのファーストビュー */
-.product-hero { position: relative; overflow: hidden; isolation: isolate; padding: clamp(48px, 6vw, 96px) 0 clamp(56px, 6vw, 96px); }
+.product-hero { position: relative; overflow: hidden; isolation: isolate; padding: clamp(20px, 2.4vw, 40px) 0 clamp(48px, 5vw, 88px); } /* 上の余白はトップと同じく小さめ */
 .product-hero .container { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 4vw, 64px); align-items: center; }
 .product-hero.notyce { background: radial-gradient(60% 80% at 100% 0%, rgba(21, 101, 192, .14), transparent 60%), radial-gradient(40% 60% at 0% 100%, rgba(14, 122, 108, .07), transparent 60%), linear-gradient(180deg, #fff, var(--c-ny-soft)); }
 .product-hero.medicli { background: radial-gradient(60% 80% at 100% 0%, rgba(106, 76, 201, .16), transparent 60%), radial-gradient(50% 70% at 60% 10%, rgba(42, 143, 216, .12), transparent 62%), linear-gradient(180deg, #fff, #f3f1fc); }
@@ -398,6 +398,20 @@ section.dark .demo-note, section.dark .small { color: #a9aed3; }
 .ph-shots .shot-sp { position: absolute; right: -3%; bottom: 0; width: 27%; }
 .ph-shots .shot-sp img { box-shadow: var(--sh-3); }
 .ph-note { margin: 14px 0 0; font-size: .75rem; color: var(--c-muted); text-align: right; }
+
+/* メディクリ：料金シミュレーターへの入口（ファーストビューのボタンの下） */
+.sim-link {
+  display: flex; align-items: center; gap: 14px; width: fit-content; max-width: 100%; margin-top: 14px; padding: 12px 18px 12px 12px;
+  border-radius: var(--r-m); background: #fff; color: var(--c-ink); text-decoration: none;
+  box-shadow: var(--sh-1), inset 0 0 0 1px var(--c-line); transition: box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.sim-link > .icon:first-child { width: 44px; height: 44px; padding: 10px; border-radius: 12px; background: var(--brand-gradient); color: #fff; box-sizing: border-box; }
+.sim-link b { display: block; font-size: 1rem; }
+.sim-link small { display: block; font-size: .8rem; color: var(--c-sub); line-height: 1.5; }
+.sim-link > .icon:last-of-type { width: 18px; height: 18px; color: var(--c-primary); transition: transform var(--dur) var(--ease); }
+.sim-link:hover { color: var(--c-ink); box-shadow: var(--sh-2), inset 0 0 0 1px var(--c-primary); transform: translateY(-1px); }
+.sim-link:hover > .icon:last-of-type { transform: translateX(3px); }
+@media (max-width: 720px) { .sim-link { width: 100%; } }
 
 /* ページ内の目次（長いページ用） */
 .page-nav { position: sticky; top: var(--header-h); z-index: 40; background: rgba(255, 255, 255, .94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--c-line); }
