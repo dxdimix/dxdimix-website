@@ -23,6 +23,7 @@ DimiX の公式ホームページ（https://dxdimix.com）。
 | `about.html` | 会社情報 |
 | `contact.html` | お問い合わせ（メール。`?service=notyce|medicli&plan=light|standard|premium` で件名と本文のひな形が入る） |
 | `404.html` | ページが見つからない時の表示（パスは `/` 始まり） |
+| `privacy.html` | プライバシーポリシー（ホームページとお問い合わせの範囲）。アクセス解析の方法などを変えたら、ここも直す |
 | `simulator/` | メディクリの料金シミュレーター（https://dxdimix.com/simulator/）。2026-12-13 に `dxdimix/medicri-price-simulator` から移した。旧URL（dxdimix.github.io/medicri-price-simulator/）はここへ転送している |
 | `sitemap.xml` / `robots.txt` | 検索エンジン向けのページ一覧と読み取り設定。ページを増やしたら sitemap.xml に足す |
 | `assets/img/og/` | リンクを共有したときの画像（1200×630。トップ・会社情報・お問い合わせは og-top、サービスページはそれぞれ）。メッセージや料金（¥6,000〜）を変えたら作り直す |
@@ -55,6 +56,7 @@ DimiX の公式ホームページ（https://dxdimix.com）。
 （`404.html` は GitHub Pages 上でだけ使われる。ローカルの存在しない URL では Python の 404 が出る）
 
 ## ログ
+- アクセス解析：Google アナリティクス（アカウント「DimiX」／プロパティ「DimiX ホームページ」、測定 ID `G-V621M8B04Z`）。新しいページを作ったら head に同じタグを入れる。
 - サーバーのログはない（GitHub Pages のため）。
 - 公開処理の結果：GitHub の リポジトリ → Actions タブ（「pages build and deployment」）。
 - 変更履歴：`git log`。進み具合：`PROGRESS.md`。

@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google アナリティクス（閲覧状況の把握。プライバシーポリシーの「5. Google アナリティクスについて」に記載） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-V621M8B04Z"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-V621M8B04Z');</script>
+
 <meta name="theme-color" content="#ffffff">
 <title>お問い合わせ｜DimiX</title>
 <meta name="description" content="DimiXへのお問い合わせ方法のご案内です。医療機器管理システム「NOTYCE」、医療特化型動画編集サービス「メディクリ」のご相談・お見積もりはメールで承ります。">
@@ -165,8 +169,11 @@
       navigator.clipboard.writeText(text).then(done, function () { status.textContent = text; });
     } else { status.textContent = text; }
   }
+  function track(name, service) { if (typeof gtag === 'function') gtag('event', name, { service: service }); }
+  document.getElementById('mail-btn').addEventListener('click', function () { track('contact_mail_open', document.querySelector('input[name="service"]:checked').value); });
   document.querySelectorAll('[data-copy]').forEach(function (b) {
     b.addEventListener('click', function () {
+      track('contact_copy_' + b.getAttribute('data-copy'), document.querySelector('input[name="service"]:checked').value);
       var service = document.querySelector('input[name="service"]:checked').value;
       if (b.getAttribute('data-copy') === 'address') copyText(ADDRESS, 'メールアドレス');
       else copyText('件名：【' + NAMES[service] + '】お問い合わせ\n\n' + body(service), '件名と記入欄');
