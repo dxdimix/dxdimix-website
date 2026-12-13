@@ -540,6 +540,48 @@ section.dark .demo-note, section.dark .small { color: #a9aed3; }
 .policy ol { padding-left: 1.4em; display: grid; gap: 10px; }
 .policy li strong { color: var(--c-ink); }
 
+/* ===== 会社情報：代表者プロフィール ===== */
+.profile { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+.name-card { position: sticky; top: calc(var(--header-h) + 24px); background: #fff; border-radius: var(--r-l); padding: 32px 28px; box-shadow: var(--sh-2), inset 0 0 0 1px var(--c-line); }
+.nc-mark { width: 84px; height: 84px; border-radius: 24px; display: grid; place-items: center; margin-bottom: 18px; background: var(--brand-gradient); color: #fff; font: 800 1.8rem/1 var(--font-en); letter-spacing: .04em; box-shadow: var(--sh-brand); }
+.nc-role { margin: 0 0 4px; font-size: .88rem; font-weight: 700; color: var(--c-primary); }
+.nc-name { margin: 0; font-size: 1.7rem; font-weight: 700; color: var(--c-ink); letter-spacing: .08em; line-height: 1.4; }
+.nc-roman { margin: 0 0 16px; font-family: var(--font-en); font-weight: 600; color: var(--c-sub); letter-spacing: .06em; }
+.nc-now { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 18px; padding: 12px 14px; border-radius: var(--r-m); background: var(--c-secondary-soft); color: var(--c-ink); font-size: .9rem; font-weight: 700; line-height: 1.6; }
+.nc-now .icon { width: 20px; height: 20px; color: var(--c-secondary); margin-top: 2px; }
+.nc-list { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; font-size: .92rem; border-top: 1px solid var(--c-line); padding-top: 18px; }
+.nc-list dt { color: var(--c-muted); font-weight: 700; }
+.nc-list dd { margin: 0; color: var(--c-ink); line-height: 1.7; }
+.nc-list .small { display: block; font-size: .78rem; }
+.nc-q { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.profile-body { display: grid; gap: 40px; }
+.pf-h { font-size: var(--fs-h3); margin: 0 0 16px; padding-left: 14px; border-left: 4px solid; border-image: var(--brand-gradient) 1; }
+.pf-message { background: #fff; border-radius: var(--r-l); padding: clamp(22px, 3vw, 32px); box-shadow: inset 0 0 0 1px var(--c-line); }
+.pf-message p { color: var(--c-text); }
+.pf-message p:last-child { margin: 0; }
+.timeline { list-style: none; padding: 0; margin: 0; position: relative; display: grid; gap: 0; }
+.timeline::before { content: ""; position: absolute; left: 84px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(180deg, var(--brand-sky), var(--brand-violet)); opacity: .4; }
+.timeline li { display: grid; grid-template-columns: 72px 1fr; gap: 28px; padding: 0 0 22px; position: relative; }
+.timeline li::after { content: ""; position: absolute; left: 79px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 3px var(--c-primary); }
+.tl-y { font-family: var(--font-en); font-weight: 800; color: var(--c-primary); }
+.timeline strong { display: block; color: var(--c-ink); }
+.timeline li span:not(.tl-y) { display: block; font-size: .92rem; color: var(--c-sub); }
+.skill-groups { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.skill-groups li { display: flex; gap: 14px; align-items: flex-start; background: #fff; border-radius: var(--r-m); padding: 16px 18px; box-shadow: inset 0 0 0 1px var(--c-line); }
+.skill-groups li:last-child { grid-column: 1 / -1; }
+.skill-groups .icon-wrap { width: 44px; height: 44px; }
+.skill-groups .icon-wrap .icon { width: 22px; height: 22px; }
+.skill-groups strong { display: block; color: var(--c-ink); }
+.skill-groups span { font-size: .9rem; color: var(--c-sub); line-height: 1.7; }
+.pf-tags li { font-size: .9rem; padding: 6px 14px; background: #fff; }
+@media (max-width: 1024px) { .profile { grid-template-columns: 1fr; } .name-card { position: static; } }
+@media (max-width: 720px) {
+  .skill-groups { grid-template-columns: 1fr; }
+  .timeline::before { left: 6px; }
+  .timeline li { grid-template-columns: 1fr; gap: 2px; padding-left: 28px; }
+  .timeline li::after { left: 1px; }
+}
+
 /* ===== お問い合わせページ ===== */
 .contact-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 32px; align-items: start; }
 .contact-panel { background: #fff; border-radius: var(--r-l); padding: clamp(24px, 3vw, 40px); box-shadow: var(--sh-2), inset 0 0 0 1px var(--c-line); }
