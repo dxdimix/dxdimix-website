@@ -535,6 +535,11 @@ section.dark .demo-note, section.dark .small { color: #a9aed3; }
 .assure strong { display: block; color: var(--c-ink); }
 .assure span { color: var(--c-sub); font-size: .92rem; }
 
+/* ===== プライバシーポリシーなど、文章が中心のページ ===== */
+.policy h2 { font-size: 1.2rem; margin: 40px 0 12px; padding-top: 24px; border-top: 1px solid var(--c-line); }
+.policy ol { padding-left: 1.4em; display: grid; gap: 10px; }
+.policy li strong { color: var(--c-ink); }
+
 /* ===== お問い合わせページ ===== */
 .contact-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 32px; align-items: start; }
 .contact-panel { background: #fff; border-radius: var(--r-l); padding: clamp(24px, 3vw, 40px); box-shadow: var(--sh-2), inset 0 0 0 1px var(--c-line); }
