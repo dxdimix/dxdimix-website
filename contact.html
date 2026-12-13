@@ -10,22 +10,29 @@
 <meta property="og:description" content="NOTYCE・メディクリのご相談・お見積もりはこちらから。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dxdimix.com/contact.html">
-<meta property="og:image" content="https://dxdimix.com/assets/img/dimix_logo.png">
+<meta property="og:image" content="https://dxdimix.com/assets/img/og/og-top.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="お問い合わせ｜DimiX">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:site_name" content="DimiX">
 <meta property="og:locale" content="ja_JP">
 <link rel="canonical" href="https://dxdimix.com/contact.html">
-<link rel="icon" href="assets/img/dimix_icon.png">
+<link rel="icon" href="assets/img/icon/dimix-32.png" sizes="32x32">
+<link rel="icon" href="assets/img/icon/dimix-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/img/icon/dimix-apple-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=20261213">
-<script src="assets/js/site.js?v=20261213" defer></script>
+<link rel="stylesheet" href="assets/css/style.css?v=20261213b">
+<script src="assets/js/site.js?v=20261213b" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://dxdimix.com/"}, {"@type": "ListItem", "position": 2, "name": "お問い合わせ", "item": "https://dxdimix.com/contact.html"}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">本文へ移動</a>
 <header class="site-header">
   <div class="container">
-    <a class="logo" href="index.html"><img src="assets/img/dimix_logo.png" alt="DimiX トップページ" width="124" height="40"></a>
+    <a class="logo" href="index.html"><img src="assets/img/dimix_logo.webp" alt="DimiX トップページ" width="124" height="40"></a>
     <a class="btn btn-primary btn-sm header-cta" href="contact.html">お問い合わせ</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-icon" aria-hidden="true"><span></span></span><span class="menu-label">メニュー</span></button>
     <nav class="nav" id="site-nav" aria-label="メインメニュー">
@@ -68,6 +75,12 @@
       </div>
       <p class="small" style="margin:0">メールソフトが開かない場合は、次のアドレスへ直接お送りください。</p>
       <p class="mail-address" style="margin:4px 0 0"><a href="mailto:shibata.k@dxdimix.com">shibata.k@dxdimix.com</a></p>
+      <div class="copy-row">
+        <button type="button" class="btn btn-outline btn-sm" data-copy="address"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-file"/></svg>メールアドレスをコピー</button>
+        <button type="button" class="btn btn-outline btn-sm" data-copy="template"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-edit"/></svg>件名と記入欄をコピー</button>
+      </div>
+      <p class="small copy-status" role="status" aria-live="polite"></p>
+      <p class="small" style="margin:0">ブラウザで Gmail などを使っている場合は、コピーしてから新しいメールに貼り付けてください。</p>
     </div>
     <aside class="contact-side" aria-label="お問い合わせの前に">
       <div class="tile">
@@ -93,7 +106,7 @@
 <footer class="site-footer">
   <div class="container">
     <div class="f-brand">
-      <img src="assets/img/dimix_wordmark_white.png" alt="DimiX" width="112" height="44" loading="lazy">
+      <img src="assets/img/dimix_wordmark_white.webp" alt="DimiX" width="112" height="44" loading="lazy">
       <p>臨床工学技士として医療現場で働いてきた経験をもとに、医療機関の業務を支えるサービスをつくっています。</p>
     </div>
     <nav aria-label="サービス">
@@ -142,6 +155,21 @@
     document.getElementById('mail-btn').href = 'mailto:' + ADDRESS + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body(service));
   }
   document.querySelectorAll('input[name="service"]').forEach(function (r) { r.addEventListener('change', update); });
+  // コピー（ブラウザのメールを使う人向け）。クリップボードが使えない環境では、選択できる文字で表示する
+  var status = document.querySelector('.copy-status');
+  function copyText(text, label) {
+    function done() { status.textContent = label + 'をコピーしました。'; }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, function () { status.textContent = text; });
+    } else { status.textContent = text; }
+  }
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var service = document.querySelector('input[name="service"]:checked').value;
+      if (b.getAttribute('data-copy') === 'address') copyText(ADDRESS, 'メールアドレス');
+      else copyText('件名：【' + NAMES[service] + '】お問い合わせ\n\n' + body(service), '件名と記入欄');
+    });
+  });
   update();
 })();
 </script>

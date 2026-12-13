@@ -23,6 +23,10 @@ DimiX の公式ホームページ（https://dxdimix.com）。
 | `about.html` | 会社情報 |
 | `contact.html` | お問い合わせ（メール。`?service=notyce|medicli&plan=light|standard|premium` で件名と本文のひな形が入る） |
 | `404.html` | ページが見つからない時の表示（パスは `/` 始まり） |
+| `simulator/` | メディクリの料金シミュレーター（https://dxdimix.com/simulator/）。2026-12-13 に `dxdimix/medicri-price-simulator` から移した。旧URL（dxdimix.github.io/medicri-price-simulator/）はここへ転送している |
+| `sitemap.xml` / `robots.txt` | 検索エンジン向けのページ一覧と読み取り設定。ページを増やしたら sitemap.xml に足す |
+| `assets/img/og/` | リンクを共有したときの画像（1200×630。トップ・会社情報・お問い合わせは og-top、サービスページはそれぞれ）。メッセージや料金（¥6,000〜）を変えたら作り直す |
+| `assets/img/icon/` | ブラウザのタブ・iPhone のホーム画面のアイコン（DimiX・NOTYCE・メディクリ） |
 | `assets/css/style.css` | 全ページ共通のデザイン。色・文字・余白・角丸・影は先頭の `:root` のトークンで管理。考え方とルールは `docs/デザインシステム.md` |
 | `assets/js/site.js` | 全ページ共通の動き（スマホのメニュー開閉、スクロールで表示、スマホ下部の固定ボタン、ページ内目次の現在地） |
 | `assets/js/medicli-pricing.js` | **メディクリの料金はここだけで管理**（プラン・長さ別料金・比較表・オプション・割増） |
@@ -34,7 +38,7 @@ DimiX の公式ホームページ（https://dxdimix.com）。
 ## 書いてよいこと・いけないこと（必ず守る）
 - NOTYCE：ISO/IEC 27001 は「管理策に沿って設計・運用」まで。**第三者認証の取得とは書かない**。効果の断定・誇大表現はしない。「患者情報は保存しない設計」は書いてよい。
 - メディクリ：料金・追加料金・修正回数は資料（2026年11月改訂版）から変えない。**税込／税別、具体的な納期日数は運営者の確認なしに書かない**。実在しない実績・利用者数・お客様の声は載せない。LMS など資料にないサービスは足さない。
-- メディクリの料金は料金シミュレーター（`dxdimix/medicri-price-simulator`）とそろえる。
+- メディクリの料金は `assets/js/medicli-pricing.js` と `simulator/index.html` の「料金データ」の2か所にある。変えるときは必ず両方をそろえる。
 - 文章は比喩や気取った言い回しを避け、具体的に書く。
 
 ## 編集ルール

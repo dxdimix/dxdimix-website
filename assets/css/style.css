@@ -551,6 +551,8 @@ section.dark .demo-note, section.dark .small { color: #a9aed3; }
 .service-choice label:hover { box-shadow: inset 0 0 0 1.5px var(--c-primary); }
 .service-choice label:has(input:checked) { box-shadow: inset 0 0 0 2px var(--c-primary); background: var(--c-primary-soft); }
 .mail-address { font-size: 1.1rem; font-weight: 700; }
+.copy-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
+.copy-status { min-height: 1.6em; margin: 0 0 4px; color: var(--c-secondary); font-weight: 700; white-space: pre-line; }
 .mail-preview { background: var(--c-bg-tint); border-radius: var(--r-m); padding: 16px 18px; font-size: .88rem; color: var(--c-sub); margin: 0 0 20px; white-space: pre-line; line-height: 1.8; }
 .mail-preview strong { color: var(--c-ink); }
 
