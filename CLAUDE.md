@@ -57,6 +57,7 @@ DimiX の公式ホームページ（https://dxdimix.com）。
 
 ## ログ
 - アクセス解析：Google アナリティクス（アカウント「DimiX」／プロパティ「DimiX ホームページ」、測定 ID `G-V621M8B04Z`）。新しいページを作ったら head に同じタグを入れる。
+- 検索の状況：Google Search Console（プロパティ https://dxdimix.com/）。ページを増やしたら sitemap.xml に足す（Search Console が自動で読み直す）。
 - サーバーのログはない（GitHub Pages のため）。
 - 公開処理の結果：GitHub の リポジトリ → Actions タブ（「pages build and deployment」）。
 - 変更履歴：`git log`。進み具合：`PROGRESS.md`。

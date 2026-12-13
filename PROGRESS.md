@@ -15,8 +15,9 @@
 - Google アナリティクス（測定 ID `G-V621M8B04Z`、アカウント「DimiX」／プロパティ「DimiX ホームページ」）を全ページ（シミュレーター・404 を含む）の head に設定
 - お問い合わせの操作をイベントとして記録：`contact_mail_open`（メールを作成）、`contact_copy_address`・`contact_copy_template`（コピー）。どのサービスを選んでいたかも service として送る
 
+- Google Search Console に登録済み（URL プレフィックス https://dxdimix.com/、Google アナリティクスで所有権を確認）。2026-12-13 に sitemap.xml を送信し「成功しました」（検出ページ 7）
+
 ### 残り
-- Google Search Console への登録（運営者の Google アカウントで。URL プレフィックス https://dxdimix.com/ をアナリティクスで確認 → sitemap.xml を送信）
 - 代表者のプロフィール（経歴の情報待ち）
 
 ## 2026-12-13（クラウドセッション）サービスページの最初の画面と、料金シミュレーターへの入口 ― 2026-12-13 本番公開
